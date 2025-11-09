@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 
-import { useState } from 'react'
 import { Home, Menu, Network, X } from 'lucide-react'
+import { useState } from 'react'
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -57,10 +57,10 @@ export default function Header() {
             <span className="font-medium">Home</span>
           </Link>
 
-          {/* Demo Links Start */}
+          {/* People */}
 
           <Link
-            to="/demo/tanstack-query"
+            to="/people"
             onClick={() => setIsOpen(false)}
             className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-800 transition-colors mb-2"
             activeProps={{
@@ -69,10 +69,8 @@ export default function Header() {
             }}
           >
             <Network size={20} />
-            <span className="font-medium">TanStack Query</span>
+            <span className="font-medium">People</span>
           </Link>
-
-          {/* Demo Links End */}
         </nav>
       </aside>
     </>
