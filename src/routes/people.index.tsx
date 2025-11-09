@@ -1,6 +1,6 @@
 import { usePeopleQuery } from '@/features/people/hooks'
 import { PersonCard } from '@/features/people/PersonCard'
-import { extractIdFromUrl } from '@/features/people/types'
+import { extractIdFromUrl } from '@/utils/url'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/people/')({

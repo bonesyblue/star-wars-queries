@@ -17,12 +17,6 @@ export type SwapiPerson = {
   url: string
 }
 
-export const extractIdFromUrl = (url: string, matcher: 'people'): string => {
-  // Match the ID before the last slash
-  const match = url.match(RegExp(`/${matcher}/(\\d+)/?$`))
-  return match ? match[1] : ''
-}
-
 export type SwapiPeopleResources = {
   count: number
   next?: string | null

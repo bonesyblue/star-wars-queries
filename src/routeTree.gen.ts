@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PeopleIndexRouteImport } from './routes/people.index'
 import { Route as PeopleIdRouteImport } from './routes/people.$id'
+import { Route as FilmsIdRouteImport } from './routes/films.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,33 +29,42 @@ const PeopleIdRoute = PeopleIdRouteImport.update({
   path: '/people/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FilmsIdRoute = FilmsIdRouteImport.update({
+  id: '/films/$id',
+  path: '/films/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/films/$id': typeof FilmsIdRoute
   '/people/$id': typeof PeopleIdRoute
   '/people': typeof PeopleIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/films/$id': typeof FilmsIdRoute
   '/people/$id': typeof PeopleIdRoute
   '/people': typeof PeopleIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/films/$id': typeof FilmsIdRoute
   '/people/$id': typeof PeopleIdRoute
   '/people/': typeof PeopleIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/people/$id' | '/people'
+  fullPaths: '/' | '/films/$id' | '/people/$id' | '/people'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/people/$id' | '/people'
-  id: '__root__' | '/' | '/people/$id' | '/people/'
+  to: '/' | '/films/$id' | '/people/$id' | '/people'
+  id: '__root__' | '/' | '/films/$id' | '/people/$id' | '/people/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FilmsIdRoute: typeof FilmsIdRoute
   PeopleIdRoute: typeof PeopleIdRoute
   PeopleIndexRoute: typeof PeopleIndexRoute
 }
@@ -82,11 +92,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PeopleIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/films/$id': {
+      id: '/films/$id'
+      path: '/films/$id'
+      fullPath: '/films/$id'
+      preLoaderRoute: typeof FilmsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FilmsIdRoute: FilmsIdRoute,
   PeopleIdRoute: PeopleIdRoute,
   PeopleIndexRoute: PeopleIndexRoute,
 }
