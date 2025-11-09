@@ -2,7 +2,7 @@ import { SWAPI_BASE_URL } from '@/constants'
 import { useQuery } from '@tanstack/react-query'
 import type { SwapiPlanet } from './types'
 
-export const usePlanetQuery = (id: string) => {
+export const usePlanetQuery = (id: string, enabled: boolean) => {
   const query = useQuery<SwapiPlanet>({
     queryKey: ['planet', id],
     queryFn: async () => {
@@ -12,6 +12,7 @@ export const usePlanetQuery = (id: string) => {
       )) as SwapiPlanet
       return response
     },
+    enabled,
   })
 
   return query

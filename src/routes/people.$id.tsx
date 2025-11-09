@@ -1,4 +1,6 @@
 import { usePersonQuery } from '@/features/people/hooks'
+import { usePlanetQuery } from '@/features/planets/hooks'
+import { extractIdFromUrl } from '@/utils/url'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/people/$id')({
@@ -8,6 +10,12 @@ export const Route = createFileRoute('/people/$id')({
 function RouteComponent() {
   const id = Route.useParams().id
   const { data: person, isLoading, error } = usePersonQuery(id)
+  const homeworld = person?.homeworld
+  const planetId = extractIdFromUrl(homeworld ?? '', 'planets')
+  const { data: planet, isLoading: isLoadingPlanet } = usePlanetQuery(
+    planetId,
+    !!homeworld,
+  )
 
   if (isLoading) {
     return (
@@ -127,7 +135,9 @@ function RouteComponent() {
               </div>
               <div>
                 <dt className="text-blue-200/70">Homeworld</dt>
-                <dd className="text-white/90">View planet →</dd>
+                <dd className="text-white/90">
+                  {isLoadingPlanet ? 'Loading...' : planet?.name}
+                </dd>
               </div>
             </dl>
           </div>
