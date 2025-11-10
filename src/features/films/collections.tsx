@@ -1,4 +1,3 @@
-import { extractIdFromUrl } from '@/utils/url'
 import { queryCollectionOptions } from '@tanstack/query-db-collection'
 import { createCollection } from '@tanstack/react-db'
 import type { QueryClient } from '@tanstack/react-query'
@@ -10,6 +9,6 @@ export const createFilmCollection = (queryClient: QueryClient) =>
       queryClient: queryClient,
       queryKey: ['films'],
       queryFn: fetchFilms,
-      getKey: (item) => extractIdFromUrl(item.url, 'films'),
+      getKey: (item) => item.id,
     }),
   )

@@ -1,4 +1,5 @@
 export type SwapiPerson = {
+  id: string
   name: string
   height?: string
   mass?: string

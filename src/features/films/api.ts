@@ -1,4 +1,5 @@
 import { SWAPI_BASE_URL } from '@/constants'
+import { extractIdFromUrl } from '@/utils/url'
 import type { SwapiFilmsResources } from './types'
 
 export const fetchFilms = async () => {
@@ -7,5 +8,8 @@ export const fetchFilms = async () => {
     res.json(),
   )) as SwapiFilmsResources
 
-  return response.results
+  return response.results.map((film) => ({
+    ...film,
+    id: extractIdFromUrl(film.url, 'films'),
+  }))
 }

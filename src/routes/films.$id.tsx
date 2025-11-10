@@ -1,4 +1,4 @@
-import { useFilmQuey } from '@/features/films/hooks'
+import { eq, useLiveQuery } from '@tanstack/react-db'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/films/$id')({
@@ -6,8 +6,18 @@ export const Route = createFileRoute('/films/$id')({
 })
 
 function RouteComponent() {
+  const { filmCollection } = Route.useRouteContext()
   const id = Route.useParams().id
-  const { data: film, isLoading, error } = useFilmQuey(id)
+  const {
+    data: film,
+    isLoading,
+    isError,
+  } = useLiveQuery((q) =>
+    q
+      .from({ films: filmCollection })
+      .where(({ films: film }) => eq(film.id, id))
+      .findOne(),
+  )
 
   if (isLoading) {
     return (
@@ -17,7 +27,7 @@ function RouteComponent() {
     )
   }
 
-  if (error || !film) {
+  if (isError || !film) {
     return (
       <div className="flex-1 flex items-center justify-center p-8 text-red-500">
         Failed to load film

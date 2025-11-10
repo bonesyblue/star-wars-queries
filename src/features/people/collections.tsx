@@ -16,7 +16,12 @@ export const createPeopleCollection = (queryClient: QueryClient) => {
         let page = 1
         do {
           const response = await fetchPeople(page)
-          result = result.concat(response.results)
+          result = result.concat(
+            response.results.map((person) => ({
+              ...person,
+              id: extractIdFromUrl(person.url, 'people'),
+            })),
+          )
 
           if (!response.next) {
             isNextPage = false
@@ -27,7 +32,7 @@ export const createPeopleCollection = (queryClient: QueryClient) => {
 
         return result
       },
-      getKey: (item) => extractIdFromUrl(item.url, 'people'),
+      getKey: (item) => item.id,
     }),
   )
 }

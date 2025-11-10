@@ -1,6 +1,6 @@
-import { usePersonQuery } from '@/features/people/hooks'
 import { usePlanetQuery } from '@/features/planets/hooks'
 import { extractIdFromUrl } from '@/utils/url'
+import { eq, useLiveQuery } from '@tanstack/react-db'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/people/$id')({
@@ -9,7 +9,18 @@ export const Route = createFileRoute('/people/$id')({
 
 function RouteComponent() {
   const id = Route.useParams().id
-  const { data: person, isLoading, error } = usePersonQuery(id)
+  const { peopleCollection } = Route.useRouteContext()
+  const {
+    data: person,
+    isLoading,
+    isError,
+  } = useLiveQuery((q) =>
+    q
+      .from({ people: peopleCollection })
+      .where(({ people: person }) => eq(person.id, id))
+      .findOne(),
+  )
+
   const homeworld = person?.homeworld
   const planetId = extractIdFromUrl(homeworld ?? '', 'planets')
   const { data: planet, isLoading: isLoadingPlanet } = usePlanetQuery(
@@ -25,7 +36,7 @@ function RouteComponent() {
     )
   }
 
-  if (error || !person) {
+  if (isError || !person) {
     return (
       <div className="flex-1 flex items-center justify-center p-8 text-red-500">
         Failed to load person details
