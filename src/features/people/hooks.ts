@@ -1,18 +1,12 @@
 import { SWAPI_BASE_URL } from '@/constants'
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
-import type { SwapiPeopleResources, SwapiPerson } from './types'
+import { fetchPeople } from './api'
+import type { SwapiPerson } from './types'
 
 export const usePeopleQuery = () => {
-  const query = useInfiniteQuery<SwapiPeopleResources>({
+  const query = useInfiniteQuery({
     queryKey: ['people'],
-    queryFn: async ({ pageParam: page }) => {
-      const url = `${SWAPI_BASE_URL}/people?page=${page}`
-      const response = (await fetch(url).then((res) =>
-        res.json(),
-      )) as SwapiPeopleResources
-
-      return response
-    },
+    queryFn: async ({ pageParam: page }) => fetchPeople(page),
     initialPageParam: 1,
     getNextPageParam: (lastPage, allPages) => {
       if (lastPage.next) {

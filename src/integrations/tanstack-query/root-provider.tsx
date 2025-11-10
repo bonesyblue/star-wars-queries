@@ -1,14 +1,17 @@
 import { createFilmCollection } from '@/features/films/collections'
+import { createPeopleCollection } from '@/features/people/collections'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
 export function getContext() {
   const queryClient = new QueryClient()
 
   const filmCollection = createFilmCollection(queryClient)
+  const peopleCollection = createPeopleCollection(queryClient)
 
   return {
-    queryClient,
     filmCollection,
+    peopleCollection,
+    queryClient,
   }
 }
 
