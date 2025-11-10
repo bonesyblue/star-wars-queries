@@ -1,18 +1,12 @@
 import { SWAPI_BASE_URL } from '@/constants'
 import { useQuery } from '@tanstack/react-query'
-import type { SwapiFilm, SwapiFilmsResources } from './types'
+import { fetchFilms } from './api'
+import type { SwapiFilm } from './types'
 
 export const useFilmsQuery = () => {
-  const query = useQuery<SwapiFilmsResources>({
+  const query = useQuery<SwapiFilm[]>({
     queryKey: ['films'],
-    queryFn: async () => {
-      const url = `${SWAPI_BASE_URL}/films`
-      const response = (await fetch(url).then((res) =>
-        res.json(),
-      )) as SwapiFilmsResources
-
-      return response
-    },
+    queryFn: fetchFilms,
   })
   return query
 }

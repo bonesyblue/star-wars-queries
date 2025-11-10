@@ -1,9 +1,14 @@
+import { createFilmCollection } from '@/features/films/collections'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
 export function getContext() {
   const queryClient = new QueryClient()
+
+  const filmCollection = createFilmCollection(queryClient)
+
   return {
     queryClient,
+    filmCollection,
   }
 }
 
