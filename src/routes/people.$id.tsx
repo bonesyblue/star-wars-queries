@@ -1,4 +1,3 @@
-import { usePlanetQuery } from '@/features/planets/hooks'
 import { extractIdFromUrl } from '@/utils/url'
 import { eq, useLiveQuery } from '@tanstack/react-db'
 import { createFileRoute, Link } from '@tanstack/react-router'
@@ -9,7 +8,7 @@ export const Route = createFileRoute('/people/$id')({
 
 function RouteComponent() {
   const id = Route.useParams().id
-  const { peopleCollection } = Route.useRouteContext()
+  const { peopleCollection, planetCollection } = Route.useRouteContext()
   const {
     data: person,
     isLoading,
@@ -23,9 +22,11 @@ function RouteComponent() {
 
   const homeworld = person?.homeworld
   const planetId = extractIdFromUrl(homeworld ?? '', 'planets')
-  const { data: planet, isLoading: isLoadingPlanet } = usePlanetQuery(
-    planetId,
-    !!homeworld,
+  const { data: planet, isLoading: isLoadingPlanet } = useLiveQuery((q) =>
+    q
+      .from({ planets: planetCollection })
+      .where(({ planets: planet }) => eq(planet.id, planetId))
+      .findOne(),
   )
 
   if (isLoading) {
