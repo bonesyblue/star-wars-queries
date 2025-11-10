@@ -34,6 +34,24 @@ export const createPeopleCollection = (queryClient: QueryClient) => {
       },
       getKey: (item) => item.id,
       staleTime: Infinity,
+      onUpdate: async ({ transaction }) => {
+        const mutation = transaction.mutations[0]
+        try {
+          // Mock API call delay
+          const updatedUser = await new Promise((r) =>
+            setTimeout(() => r(mutation.changes), 1000),
+          )
+
+          console.log('User update complete ✅', updatedUser)
+
+          // Mock error
+          // throw new Error('Simulated API error')
+        } catch (error) {
+          // Transaction will automatically rollback optimistic changes
+          console.error('Update failed, rolling back:', error)
+          throw error
+        }
+      },
     }),
   )
 }

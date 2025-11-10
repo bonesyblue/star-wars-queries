@@ -1,6 +1,7 @@
 import { extractIdFromUrl } from '@/utils/url'
 import { eq, useLiveQuery } from '@tanstack/react-db'
 import { createFileRoute, Link } from '@tanstack/react-router'
+import { useState } from 'react'
 
 export const Route = createFileRoute('/people/$id')({
   component: RouteComponent,
@@ -28,6 +29,14 @@ function RouteComponent() {
       .where(({ planets: planet }) => eq(planet.id, planetId))
       .findOne(),
   )
+
+  // Editable name state
+  const [name, setName] = useState(person?.name ?? '')
+
+  // Save handler
+  async function handleSave() {
+    peopleCollection.utils.writeUpsert({ ...person, name: name.trim() })
+  }
 
   if (isLoading) {
     return (
@@ -66,9 +75,20 @@ function RouteComponent() {
               className="w-32 h-32 rounded-full object-cover border-2 border-white/20"
             />
             <div>
-              <h1 className="text-3xl font-bold text-white/90 mb-2">
-                {person.name}
-              </h1>
+              <div className="mb-2">
+                <input
+                  className="text-3xl font-bold text-white/90 bg-transparent border-b border-blue-200/40 focus:border-blue-400 outline-none px-1 py-0.5 mb-1 w-full"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  aria-label="Person Name"
+                />
+                <button
+                  className="ml-2 px-3 py-1 rounded bg-blue-700 text-white text-sm font-semibold hover:bg-blue-800 disabled:opacity-60 disabled:cursor-not-allowed transition"
+                  onClick={handleSave}
+                >
+                  {'Save'}
+                </button>
+              </div>
               <div className="text-lg text-blue-200/70">
                 Born: {person.birth_year ?? '—'}
               </div>
