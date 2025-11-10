@@ -33,6 +33,7 @@ export const createPeopleCollection = (queryClient: QueryClient) => {
         return result
       },
       getKey: (item) => item.id,
+      staleTime: Infinity,
     }),
   )
 }

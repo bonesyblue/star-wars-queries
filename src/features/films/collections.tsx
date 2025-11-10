@@ -10,5 +10,6 @@ export const createFilmCollection = (queryClient: QueryClient) =>
       queryKey: ['films'],
       queryFn: fetchFilms,
       getKey: (item) => item.id,
+      staleTime: Infinity,
     }),
   )
